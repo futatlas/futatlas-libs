@@ -1,17 +1,13 @@
-import z from 'zod';
+import { z } from 'zod';
+import { slugSchema, teamCategorySchema, uuidSchema } from '../common/index.js';
+import { createClubSchema, createClubTeamSchema, createStadiumSchema } from '../clubs/index.js';
 import {
-  calendarTypeSchema,
-  clubTypeSchema,
-  geoLocationTypeSchema,
-  hexColorSchema,
-  organizationLevelSchema,
-  slugSchema,
-  teamCategorySchema,
-  universeKindSchema,
-  uuidSchema,
-} from '../common';
-import { geoPathSchema } from '../geo';
-import { licensingProfileSchema } from '../clubs';
+  createGeoLocationSchema,
+  geoPathSchema,
+  upsertUniverseGeoOverrideSchema,
+} from '../geo/index.js';
+import { createOrganizationSchema } from '../governance/index.js';
+import { createUniverseSchema } from '../universe/index.js';
 
 export const dataPackFormatVersionSchema = z.literal('1.0.0');
 export const dataPackTypeSchema = z.enum(['UNIVERSE_PACK', 'COUNTRY_PACK']);
@@ -20,7 +16,7 @@ export const dataPackImportModeSchema = z.enum(['UPSERT', 'INSERT_ONLY']);
 export const dataPackManifestSchema = z.object({
   formatVersion: dataPackFormatVersionSchema,
   packType: dataPackTypeSchema,
-  exportedAt: z.iso.datetime(),
+  exportedAt: z.string().datetime(),
   targetUniverseSlug: slugSchema,
   scope: z
     .object({
@@ -30,114 +26,79 @@ export const dataPackManifestSchema = z.object({
     .optional(),
 });
 
-export const dataPackUniverseSchema = z.object({
-  slug: slugSchema,
-  name: z.string().trim().min(2).max(150),
-  description: z.string().trim().max(2000).nullable().optional(),
-  kind: universeKindSchema.default('FANTASY'),
-  baseStartYear: z.number().int().min(1850).max(2200).default(2026),
-  defaultCalendarType: calendarTypeSchema.default('SPLIT_YEAR'),
+export const dataPackUniverseSchema = createUniverseSchema.omit({
+  isPublicRead: true,
 });
 
-export const dataPackGeoLocationSchema = z.object({
+export const dataPackGeoLocationSchema = createGeoLocationSchema.omit({ parentId: true }).extend({
   path: geoPathSchema,
   parentPath: geoPathSchema.nullable(),
-  type: geoLocationTypeSchema,
-  name: z.string().trim().min(1).max(150),
-  nativeName: z.string().trim().min(1).max(150).nullable().optional(),
-  slug: slugSchema,
-  code: z.string().trim().min(2).max(16).toUpperCase().optional(),
-  flagUrl: z.url().nullable().optional(),
-  latitude: z.number().min(-90).max(90).nullable().optional(),
-  longitude: z.number().min(-180).max(180).nullable().optional(),
-  altitudeM: z.number().int().min(-500).max(6000).nullable().optional(),
-  insUniverseCustom: z.boolean().default(false),
+  isUniverseCustom: z.boolean().default(false),
 });
 
-export const dataPackGeoOverrideSchema = z.object({
+export const dataPackGeoOverrideSchema = upsertUniverseGeoOverrideSchema
+  .omit({ overrideParentId: true })
+  .extend({
+    geoPath: geoPathSchema,
+    overrideParentPath: geoPathSchema.nullable().optional(),
+  });
+
+export const dataPackOrganizationSchema = createOrganizationSchema
+  .omit({ parentId: true, geoLocationId: true })
+  .extend({
+    parentSlug: slugSchema.nullable(),
+    geoPath: geoPathSchema,
+  });
+
+export const dataPackStadiumSchema = createStadiumSchema.omit({ geoLocationId: true }).extend({
   geoPath: geoPathSchema,
-  overrideParentPath: geoPathSchema.nullable().optional(),
-  overrideType: geoLocationTypeSchema.nullable().optional(),
-  overrideName: z.string().trim().min(1).max(150).nullable().optional(),
-  overrideCode: z.string().trim().min(2).max(16).toUpperCase().nullable().optional(),
-  isActive: z.boolean().default(true),
 });
 
-export const dataPackOrganizationSchema = z.object({
-  slug: slugSchema,
-  parentSlug: slugSchema.nullable(),
-  geoPath: geoPathSchema,
-  level: organizationLevelSchema,
-  name: z.string().trim().min(2).max(180),
-  shortName: z.string().trim().min(2).max(60),
-  acronym: z.string().trim().min(2).max(20).toUpperCase().nullable().optional(),
-  calendarType: calendarTypeSchema.default('SPLIT_YEAR'),
-  logoUrl: z.url().nullable().optional(),
-});
-
-export const dataPackStadiumSchema = z.object({
-  slug: slugSchema,
-  geoPath: geoPathSchema,
-  name: z.string().trim().min(2).max(160),
-  shortName: z.string().trim().min(2).max(80).nullable().optional(),
-  capacity: z.number().int().min(100).max(250000).default(1000),
-  hasFloodlights: z.boolean().default(false),
-  hasVarInfrastructure: z.boolean().default(false),
-  licenseTier: z.number().int().min(1).max(5).default(1),
-  openedYear: z.number().int().min(1850).max(2100).nullable().optional(),
-});
-
-export const dataPackTeamSchema = z.object({
+export const dataPackTeamSchema = createClubTeamSchema.extend({
   category: teamCategorySchema,
-  customName: z.string().trim().min(2).max(160).nullable().optional(),
-  baseRating: z.number().int().min(1).max(100).default(50),
-  isActive: z.boolean().default(true),
 });
 
-export const dataPackClubSchema = z.object({
-  slug: slugSchema,
-  name: z.string().trim().min(2).max(160),
-  shortName: z.string().trim().min(2).max(80),
-  code: z.string().trim().min(2).max(6).toUpperCase(),
-  geoPath: geoPathSchema,
-  primaryOrganizationSlug: slugSchema,
-  homeStadiumSlug: slugSchema.nullable().optional(),
-  clubType: clubTypeSchema.default('INDEPENDENT'),
-  foundedYear: z.number().int().min(1850).max(2100).nullable().optional(),
-  primaryColor: hexColorSchema.nullable().optional(),
-  secondaryColor: hexColorSchema.nullable().optional(),
-  crestUrl: z.url().nullable().optional(),
-  baseReputation: z.number().int().min(1).max(100).default(50),
-  licensingProfile: licensingProfileSchema.nullable().optional(),
-  teams: z
-    .array(dataPackTeamSchema)
-    .min(1, 'Club must define at least a MAIN team')
-    .superRefine((teams, ctx) => {
-      const seen = new Set<string>();
-      let hasMain = false;
+export const dataPackClubSchema = createClubSchema
+  .omit({
+    geoLocationId: true,
+    primaryOrganizationId: true,
+    homeStadiumId: true,
+    mainTeamRating: true,
+    extraTeams: true,
+  })
+  .extend({
+    geoPath: geoPathSchema,
+    primaryOrganizationSlug: slugSchema,
+    homeStadiumSlug: slugSchema.nullable().optional(),
+    teams: z
+      .array(dataPackTeamSchema)
+      .min(1, 'Club must define at least a MAIN team')
+      .superRefine((teams, ctx) => {
+        const seen = new Set<string>();
+        let hasMain = false;
 
-      teams.forEach((team, index) => {
-        if (team.category === 'MAIN') {
-          hasMain = true;
-        }
-        if (seen.has(team.category)) {
+        teams.forEach((team, index) => {
+          if (team.category === 'MAIN') {
+            hasMain = true;
+          }
+          if (seen.has(team.category)) {
+            ctx.addIssue({
+              code: 'custom',
+              message: `Duplicate team category "${team.category}" in club teams`,
+              path: [index, 'category'],
+            });
+          }
+          seen.add(team.category);
+        });
+
+        if (!hasMain) {
           ctx.addIssue({
             code: 'custom',
-            message: `Duplicate team category "${team.category}" in club teams`,
-            path: [index, 'category'],
+            message: 'Club teams must include a MAIN category team',
           });
         }
-        seen.add(team.category);
-      });
-
-      if (!hasMain) {
-        ctx.addIssue({
-          code: 'custom',
-          message: 'Club teams must include a MAIN category team',
-        });
-      }
-    }),
-});
+      }),
+  });
 
 export const dataPackV1Schema = z.object({
   manifest: dataPackManifestSchema,
@@ -201,7 +162,7 @@ export const importDataPackResponseSchema = z.object({
   universeId: uuidSchema,
   universeSlug: slugSchema,
   mode: dataPackImportModeSchema,
-  importedAt: z.iso.datetime(),
+  importedAt: z.string().datetime(),
   summary: dataPackSummarySchema,
 });
 
