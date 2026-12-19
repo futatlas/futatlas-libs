@@ -9,7 +9,7 @@ import {
   paginationQuerySchema,
   slugSchema,
   uuidSchema,
-} from '../contracts/common/index.js';
+} from '../contracts/common';
 
 describe('Common contracts', () => {
   describe('primitives', () => {

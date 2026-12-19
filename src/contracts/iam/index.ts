@@ -1,1 +1,1 @@
-export * from './iam.schema.js';
+export * from './iam.schema';

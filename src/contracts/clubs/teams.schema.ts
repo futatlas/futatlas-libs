@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { teamCategorySchema, uuidSchema } from '../common/index.js';
+import { teamCategorySchema, uuidSchema } from '../common';
 
 export const youthCategorySchema = z.enum(['U20', 'U17']);
 export const extraTeamCategorySchema = teamCategorySchema.exclude(['MAIN']);

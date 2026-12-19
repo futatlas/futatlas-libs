@@ -5,7 +5,7 @@ import {
   listUniversesQuerySchema,
   universeDetailResponseSchema,
   updateUniverseSchema,
-} from '../contracts/universe/index.js';
+} from '../contracts/universe';
 
 describe('Universe contracts', () => {
   it('applies domain defaults when creating a universe', () => {

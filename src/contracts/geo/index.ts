@@ -1,1 +1,1 @@
-export * from './geo.schema.js';
+export * from './geo.schema';

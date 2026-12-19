@@ -7,7 +7,7 @@ import {
   toggleUserActiveSchema,
   updateOwnProfileSchema,
   updateUserRoleSchema,
-} from '../contracts/iam/index.js';
+} from '../contracts/iam';
 
 describe('IAM contracts', () => {
   it('normalizes email and applies default preferredLocale on register', () => {

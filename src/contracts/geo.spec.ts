@@ -6,7 +6,7 @@ import {
   listGeoLocationsQuerySchema,
   updateGeoLocationSchema,
   upsertUniverseGeoOverrideSchema,
-} from '../../src/contracts/geo/index.js';
+} from '@contracts/geo';
 
 describe('Geo contracts', () => {
   it('validates materialized geo paths and rejects invalid formats', () => {

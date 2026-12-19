@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { CONTRACTS_SCHEMA_VERSION } from '../../src/contracts/index.js';
-import { CLIENT_CONTRACTS_VERSION } from '../../src/client/index.js';
+import { CONTRACTS_SCHEMA_VERSION } from '@contracts';
+import { CLIENT_CONTRACTS_VERSION } from '@client';
 
 describe('Entrypoints smoke check', () => {
   it('aligns the exposed schema version between contracts and client', () => {

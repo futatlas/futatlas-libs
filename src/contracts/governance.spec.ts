@@ -4,7 +4,7 @@ import {
   listOrganizationsQuerySchema,
   organizationTreeNodeSchema,
   updateOrganizationSchema,
-} from '../../src/contracts/governance/index.js';
+} from '@contracts/governance';
 
 describe('Governance contracts', () => {
   it('applies defaults and uppercases acronym on organization creation', () => {

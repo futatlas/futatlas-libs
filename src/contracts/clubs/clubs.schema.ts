@@ -6,15 +6,11 @@ import {
   paginationQuerySchema,
   slugSchema,
   uuidSchema,
-} from '../common/index.js';
-import { geoLocationResponseSchema } from '../geo/index.js';
-import { organizationPathSchema, organizationResponseSchema } from '../governance/index.js';
-import { stadiumResponseSchema } from './stadiums.schema.js';
-import {
-  clubTeamResponseSchema,
-  createClubTeamSchema,
-  youthCategorySchema,
-} from './teams.schema.js';
+} from '../common';
+import { geoLocationResponseSchema } from '../geo';
+import { organizationPathSchema, organizationResponseSchema } from '../governance';
+import { stadiumResponseSchema } from './stadiums.schema';
+import { clubTeamResponseSchema, createClubTeamSchema, youthCategorySchema } from './teams.schema';
 
 export const licensingProfileSchema = z.object({
   legalStructureVerified: z.boolean().default(false),

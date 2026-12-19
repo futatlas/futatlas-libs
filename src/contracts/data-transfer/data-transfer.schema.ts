@@ -1,13 +1,9 @@
 import { z } from 'zod';
-import { slugSchema, teamCategorySchema, uuidSchema } from '../common/index.js';
-import { createClubSchema, createClubTeamSchema, createStadiumSchema } from '../clubs/index.js';
-import {
-  createGeoLocationSchema,
-  geoPathSchema,
-  upsertUniverseGeoOverrideSchema,
-} from '../geo/index.js';
-import { createOrganizationSchema } from '../governance/index.js';
-import { createUniverseSchema } from '../universe/index.js';
+import { slugSchema, teamCategorySchema, uuidSchema } from '../common';
+import { createClubSchema, createClubTeamSchema, createStadiumSchema } from '../clubs';
+import { createGeoLocationSchema, geoPathSchema, upsertUniverseGeoOverrideSchema } from '../geo';
+import { createOrganizationSchema } from '../governance';
+import { createUniverseSchema } from '../universe';
 
 export const dataPackFormatVersionSchema = z.literal('1.0.0');
 export const dataPackTypeSchema = z.enum(['UNIVERSE_PACK', 'COUNTRY_PACK']);

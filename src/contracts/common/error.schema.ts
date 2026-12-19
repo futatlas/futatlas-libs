@@ -15,5 +15,5 @@ export const apiErrorSchema = z.object({
   path: z.string().min(1),
 });
 
-export type ApiErroDetail = z.infer<typeof apiErrorDetailSchema>;
+export type ApiErrorDetail = z.infer<typeof apiErrorDetailSchema>;
 export type ApiErrorResponse = z.infer<typeof apiErrorSchema>;

@@ -3,7 +3,7 @@ import {
   dataPackV1Schema,
   importDataPackRequestSchema,
   validateDataPackResponseSchema,
-} from '../../src/contracts/data-transfer/index.js';
+} from '@contracts/data-transfer';
 
 const validUruguayCountryPack = {
   manifest: {

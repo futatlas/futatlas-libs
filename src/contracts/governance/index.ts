@@ -1,1 +1,1 @@
-export * from './governance.schema.js';
+export * from './governance.schema';

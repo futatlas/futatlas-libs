@@ -6,7 +6,7 @@ import {
   listStadiumsQuerySchema,
   updateClubSchema,
   updateStadiumSchema,
-} from '../../src/contracts/clubs/index.js';
+} from '@contracts/clubs';
 
 describe('Clubs contracts', () => {
   it('validates stadium creation with slug and defaults without leaking into update', () => {

@@ -1,1 +1,1 @@
-export * from './universe.schema.js';
+export * from './universe.schema';

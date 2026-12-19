@@ -1,1 +1,1 @@
-export * from './data-transfer.schema.js';
+export * from './data-transfer.schema';

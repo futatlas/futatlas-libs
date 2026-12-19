@@ -23,7 +23,7 @@ export default tseslint.config(
           ],
           patterns: [
             {
-              group: ['**/client', '**/client/**'],
+              group: ['**/client', '**/client/**', '@client', '@client/**'],
               message: 'The /contracts entrypoint must not import from /client.',
             },
           ],

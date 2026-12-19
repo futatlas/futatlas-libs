@@ -4,7 +4,7 @@ import {
   paginationQuerySchema,
   slugSchema,
   uuidSchema,
-} from '../common/index.js';
+} from '../common';
 
 const stadiumEditableFields = {
   geoLocationId: uuidSchema,

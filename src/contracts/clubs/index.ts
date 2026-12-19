@@ -1,3 +1,3 @@
-export * from './stadiums.schema.js';
-export * from './teams.schema.js';
-export * from './clubs.schema.js';
+export * from './stadiums.schema';
+export * from './teams.schema';
+export * from './clubs.schema';
