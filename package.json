@@ -71,6 +71,10 @@
     }
   },
   "packageManager": "pnpm@12.29.0",
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "dependencies": {
     "axios": "^1.22.0",
     "zod": "^4.6.7"
