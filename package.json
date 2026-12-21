@@ -1,6 +1,6 @@
 {
   "name": "@futatlas/libs",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shared Zod contracts and typed HTTP SDK for the FutAtlas platform",
   "type": "module",
   "sideEffects": false,
