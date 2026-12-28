@@ -50,9 +50,7 @@ describe('FutAtlas HTTP client core', () => {
 
     const client = createFutAtlasClient({ baseURL: BASE_URL, adapter });
 
-    await expect(
-      client.universe.create({ name: 'CONAMERICA', slug: 'conamerica-v1' }),
-    ).rejects.toMatchObject({
+    await expect(client.universe.create({ name: 'CONAMERICA' })).rejects.toMatchObject({
       name: 'FutAtlasApiError',
       statusCode: 409,
       code: 'UNIVERSE_SLUG_ALREADY_EXISTS',
