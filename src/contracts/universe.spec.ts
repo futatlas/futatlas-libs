@@ -11,12 +11,10 @@ describe('Universe contracts', () => {
   it('applies domain defaults when creating a universe', () => {
     const parsed = createUniverseSchema.parse({
       name: 'CONAMERICA Unified Pyramid',
-      slug: 'conamerica-v1',
     });
 
     expect(parsed).toEqual({
       name: 'CONAMERICA Unified Pyramid',
-      slug: 'conamerica-v1',
       kind: 'FANTASY',
       baseStartYear: 2026,
       defaultCalendarType: 'SPLIT_YEAR',

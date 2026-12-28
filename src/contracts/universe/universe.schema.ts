@@ -12,7 +12,6 @@ import {
 
 const universeEditableFields = {
   name: z.string().trim().min(2).max(150),
-  slug: slugSchema,
   description: z.string().trim().max(2000).nullable(),
   kind: universeKindSchema,
   baseStartYear: z.number().int().min(1850).max(2200),
@@ -22,7 +21,6 @@ const universeEditableFields = {
 
 export const createUniverseSchema = z.object({
   name: universeEditableFields.name,
-  slug: universeEditableFields.slug,
   description: universeEditableFields.description.optional(),
   kind: universeEditableFields.kind.default('FANTASY'),
   baseStartYear: universeEditableFields.baseStartYear.default(2026),
@@ -45,7 +43,7 @@ export const listUniversesQuerySchema = paginationQuerySchema.extend({
 export const universeResponseSchema = z.object({
   id: uuidSchema,
   name: universeEditableFields.name,
-  slug: universeEditableFields.slug,
+  slug: slugSchema,
   description: universeEditableFields.description,
   kind: universeEditableFields.kind,
   status: universeStatusSchema,
